@@ -7,7 +7,7 @@ const {
   ProductRepository,
   UserRepository,
 } = require('../../infrastructure/database/repositories')
-const { StockService } = require('../../application/services/StockService')
+const { StockService } = require('../../domain/services/StockService')
 const { asyncHandler } = require('../../shared/utils/asyncHandler')
 const { AppError } = require('../../shared/errors/AppError')
 
