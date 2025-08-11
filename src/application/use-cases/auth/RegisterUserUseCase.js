@@ -1,4 +1,3 @@
-const bcrypt = require('bcryptjs')
 const { AppError } = require('../../../shared/errors/AppError')
 
 class RegisterUserUseCase {

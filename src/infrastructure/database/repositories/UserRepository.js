@@ -43,4 +43,4 @@ class UserRepository extends BaseRepository {
   }
 }
 
-module.exports = UserRepository
+module.exports = { UserRepository }

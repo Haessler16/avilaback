@@ -7,7 +7,7 @@ db.createUser({
   roles: [
     {
       role: 'readWrite',
-      db: 'myapp',
+      db: 'avilaback',
     },
   ],
 })

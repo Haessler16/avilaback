@@ -1,7 +1,4 @@
 const RegisterUserUseCase = require('./RegisterUserUseCase')
 const LoginUserUseCase = require('./LoginUserUseCase')
 
-module.exports = {
-  RegisterUserUseCase,
-  LoginUserUseCase,
-}
+module.exports = { RegisterUserUseCase, LoginUserUseCase }

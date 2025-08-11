@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   mongodb:
-    image: mongo:7.0
+    build:
+      context: .
+      dockerfile: mongodb.Dockerfile
     container_name: mongodb_container
     restart: unless-stopped
     environment:
@@ -13,7 +15,7 @@ services:
       - '27017:27017'
     volumes:
       - mongodb_data:/data/db
-      - ./scripts/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+
     networks:
       - app-network
 
@@ -42,12 +44,16 @@ services:
       - '3000:3000'
     environment:
       - NODE_ENV=development
-      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/myapp?authSource=admin
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/avilaback?authSource=admin
     depends_on:
       - mongodb
-    volumes:
-      - .:/usr/src/app
-      - /usr/src/app/node_modules
+    # Comentamos los volúmenes temporalmente para desarrollo
+    # volumes:
+    #   - type: bind
+    #     source: .
+    #     target: /usr/src/app
+    #   - type: volume
+    #     target: /usr/src/app/node_modules
     networks:
       - app-network
 

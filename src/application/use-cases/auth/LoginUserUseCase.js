@@ -41,6 +41,34 @@ class LoginUserUseCase {
     }
   }
 
+  async refreshTokens(refreshToken) {
+    try {
+      const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET)
+      const user = await this.userRepository.findById(decoded.userId)
+
+      if (!user || !user.isActive) {
+        throw new AppError('Usuario no encontrado o inactivo', 401)
+      }
+
+      // Verificar si el token está en la lista de tokens válidos
+      const tokenExists = user.refreshTokens.some(
+        (t) => t.token === refreshToken && t.expiresAt > new Date(),
+      )
+
+      if (!tokenExists) {
+        throw new AppError('Refresh token inválido o expirado', 401)
+      }
+
+      // Generar nuevo access token
+      const accessToken = this.generateAccessToken(user)
+
+      return { accessToken }
+    } catch (error) {
+      if (error instanceof AppError) throw error
+      throw new AppError('Token inválido', 401)
+    }
+  }
+
   generateAccessToken(user) {
     return jwt.sign(
       {
