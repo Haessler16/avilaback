@@ -1,3 +1,13 @@
+require('dotenv').config()
+
+// Variables de entorno por defecto para desarrollo
+process.env.JWT_SECRET =
+  process.env.JWT_SECRET || 'dev-jwt-secret-key-change-in-production'
+process.env.JWT_REFRESH_SECRET =
+  process.env.JWT_REFRESH_SECRET ||
+  'dev-refresh-secret-key-change-in-production'
+process.env.NODE_ENV = process.env.NODE_ENV || 'development'
+
 const app = require('./src/app')
 const { connectDatabase } = require('./src/infrastructure/database/connection')
 const logger = require('./src/shared/utils/logger')

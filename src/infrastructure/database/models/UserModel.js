@@ -74,8 +74,7 @@ const userSchema = new mongoose.Schema(
   },
 )
 
-// Índices
-userSchema.index({ email: 1 })
+// Índices (email ya tiene índice único automático)
 userSchema.index({ role: 1 })
 userSchema.index({ createdAt: -1 })
 

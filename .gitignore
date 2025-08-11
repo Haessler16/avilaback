@@ -1,5 +1,6 @@
 node_modules
 .env
+logs/
 express-proyect.md
 imp1.md
 imp2.md

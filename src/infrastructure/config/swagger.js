@@ -6,16 +6,12 @@ const options = {
     info: {
       title: 'AvilaTek API',
       version: '1.0.0',
-      description: 'Documentación de la API de AvilaTek',
-      contact: {
-        name: 'AvilaTek Support',
-        email: 'support@avilatek.com',
-      },
+      description: 'API Documentation for AvilaTek Backend',
     },
     servers: [
       {
-        url: process.env.API_URL || 'http://localhost:3000',
-        description: 'Servidor de desarrollo',
+        url: 'http://localhost:3000',
+        description: 'Development server',
       },
     ],
     components: {
@@ -25,20 +21,15 @@ const options = {
           scheme: 'bearer',
           bearerFormat: 'JWT',
         },
-        cookieAuth: {
-          type: 'apiKey',
-          in: 'cookie',
-          name: 'token',
-        },
       },
     },
+    security: [
+      {
+        bearerAuth: [],
+      },
+    ],
   },
-  // Patrones de archivos que contienen anotaciones de Swagger
-  apis: [
-    './src/presentation/routes/*.js',
-    './src/domain/entities/*.js',
-    './src/application/use-cases/**/*.js',
-  ],
+  apis: ['./src/presentation/routes/*.js'], // Rutas donde buscar anotaciones de swagger
 }
 
 const swaggerSpec = swaggerJsdoc(options)

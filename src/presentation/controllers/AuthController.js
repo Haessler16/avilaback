@@ -22,9 +22,16 @@ class AuthController {
     )
 
     this.loginUserUseCase = new LoginUserUseCase(this.userRepository)
+
+    // Vincular métodos
+    this.register = this.register.bind(this)
+    this.login = this.login.bind(this)
+    this.logout = this.logout.bind(this)
+    this.refreshToken = this.refreshToken.bind(this)
+    this.getProfile = this.getProfile.bind(this)
   }
 
-  register = asyncHandler(async (req, res) => {
+  async register(req, res) {
     const { email, name, password, confirmPassword } = req.body
 
     if (password !== confirmPassword) {
@@ -42,9 +49,9 @@ class AuthController {
       message: 'Usuario registrado exitosamente',
       data: { user },
     })
-  })
+  }
 
-  login = asyncHandler(async (req, res) => {
+  async login(req, res) {
     const { email, password } = req.body
 
     const result = await this.loginUserUseCase.execute({ email, password })
@@ -67,9 +74,9 @@ class AuthController {
         accessToken: result.tokens.accessToken,
       },
     })
-  })
+  }
 
-  logout = asyncHandler(async (req, res) => {
+  async logout(req, res) {
     const refreshToken = req.cookies.refreshToken
 
     if (refreshToken) {
@@ -85,9 +92,9 @@ class AuthController {
       success: true,
       message: 'Logout exitoso',
     })
-  })
+  }
 
-  refreshToken = asyncHandler(async (req, res) => {
+  async refreshToken(req, res) {
     const refreshToken = req.cookies.refreshToken
 
     if (!refreshToken) {
@@ -102,16 +109,16 @@ class AuthController {
       message: 'Token renovado exitosamente',
       data: { accessToken: result.accessToken },
     })
-  })
+  }
 
-  getProfile = asyncHandler(async (req, res) => {
+  async getProfile(req, res) {
     const user = await this.userRepository.findById(req.user.userId)
 
     res.status(200).json({
       success: true,
       data: { user },
     })
-  })
+  }
 }
 
 module.exports = AuthController

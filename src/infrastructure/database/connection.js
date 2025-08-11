@@ -3,7 +3,14 @@ const logger = require('../../shared/utils/logger')
 
 const connectDatabase = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI, {
+    // URI por defecto para desarrollo con Docker
+    const mongoUri =
+      process.env.MONGODB_URI ||
+      'mongodb://admin:password123@localhost:27017/avilaback?authSource=admin'
+
+    logger.info(`🔗 Intentando conectar a MongoDB: ${mongoUri}`)
+
+    const conn = await mongoose.connect(mongoUri, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     })

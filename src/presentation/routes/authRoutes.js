@@ -4,13 +4,16 @@ const {
   validateRegister,
   validateLogin,
 } = require('../validators/authValidators')
-const { authenticate } = require('../../infrastructure/middleware/auth')
+const { auth } = require('../../infrastructure/middleware/auth')
 const {
   rateLimitAuth,
 } = require('../../infrastructure/middleware/rateLimiting')
+const { asyncHandler } = require('../../shared/utils/asyncHandler')
 
 const router = express.Router()
 const authController = new AuthController()
+
+// Los métodos del controlador están correctamente vinculados en el constructor
 
 /**
  * @swagger
@@ -50,7 +53,7 @@ router.post(
   '/register',
   rateLimitAuth,
   validateRegister,
-  authController.register,
+  asyncHandler(authController.register),
 )
 
 /**
@@ -80,10 +83,17 @@ router.post(
  *       401:
  *         description: Credenciales inválidas
  */
-router.post('/login', rateLimitAuth, validateLogin, authController.login)
+router.post(
+  '/login',
+  rateLimitAuth,
+  validateLogin,
+  asyncHandler(authController.login),
+)
 
-router.post('/logout', authenticate, authController.logout)
-router.post('/refresh-token', authController.refreshToken)
-router.get('/profile', authenticate, authController.getProfile)
+router.post('/logout', auth, asyncHandler(authController.logout))
+
+router.post('/refresh-token', asyncHandler(authController.refreshToken))
+
+router.get('/profile', auth, asyncHandler(authController.getProfile))
 
 module.exports = router

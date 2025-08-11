@@ -1,11 +1,8 @@
-version: '3.8'
-
 services:
+  # MongoDB - Siempre disponible
   mongodb:
-    build:
-      context: .
-      dockerfile: mongodb.Dockerfile
-    container_name: mongodb_container
+    image: mongo:7.0
+    container_name: avilaback_mongodb
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
@@ -15,51 +12,51 @@ services:
       - '27017:27017'
     volumes:
       - mongodb_data:/data/db
-
     networks:
-      - app-network
+      - avilaback-network
 
+  # Mongo Express - Interface web para MongoDB
   mongo-express:
     image: mongo-express:latest
-    container_name: mongo_express_container
+    container_name: avilaback_mongo_express
     restart: unless-stopped
     ports:
       - '8081:8081'
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: password123
-      ME_CONFIG_MONGODB_SERVER: mongodb
+      ME_CONFIG_MONGODB_URL: mongodb://admin:password123@mongodb:27017/
       ME_CONFIG_BASICAUTH_USERNAME: admin
       ME_CONFIG_BASICAUTH_PASSWORD: pass
     depends_on:
       - mongodb
     networks:
-      - app-network
+      - avilaback-network
+    profiles:
+      - admin
 
+  # App Node.js - Solo cuando queramos todo el stack
   app:
     build: .
-    container_name: node_app_container
+    container_name: avilaback_app
     restart: unless-stopped
     ports:
-      - '3000:3000'
+      - '3001:3001'
     environment:
       - NODE_ENV=development
       - MONGODB_URI=mongodb://admin:password123@mongodb:27017/avilaback?authSource=admin
+      - JWT_SECRET=dev-jwt-secret-key-change-in-production
+      - JWT_REFRESH_SECRET=dev-refresh-secret-key-change-in-production
     depends_on:
       - mongodb
-    # Comentamos los volúmenes temporalmente para desarrollo
-    # volumes:
-    #   - type: bind
-    #     source: .
-    #     target: /usr/src/app
-    #   - type: volume
-    #     target: /usr/src/app/node_modules
     networks:
-      - app-network
+      - avilaback-network
+    profiles:
+      - fullstack
 
 volumes:
   mongodb_data:
 
 networks:
-  app-network:
+  avilaback-network:
     driver: bridge
