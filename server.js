@@ -19,7 +19,7 @@ async function startServer() {
     await connectDatabase()
 
     app.listen(PORT, () => {
-      logger.info(`🚀 Servidor ejecutándose en puerto ${PORT}`)
+      logger.info(`🚀 Servidor ejecutándose en puerto http://localhost:${PORT}`)
       logger.info(`📱 Entorno: ${process.env.NODE_ENV}`)
       logger.info(`📝 Documentación API: http://localhost:${PORT}/api-docs`)
     })

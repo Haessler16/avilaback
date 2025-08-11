@@ -17,10 +17,7 @@ const userSchema = new mongoose.Schema(
       required: [true, 'Email es requerido'],
       unique: true,
       lowercase: true,
-      match: [
-        /^\\w+([.-]?\\w+)*@\\w+([.-]?\\w+)*(\\.\\w{2,3})+$/,
-        'Email inválido',
-      ],
+      match: [/^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/, 'Email inválido'],
     },
     name: {
       type: String,

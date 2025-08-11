@@ -11,6 +11,8 @@ const swaggerSpec = require('./infrastructure/config/swagger')
 // Importar rutas
 const userRoutes = require('./presentation/routes/userRoutes')
 const authRoutes = require('./presentation/routes/authRoutes')
+const orderRoutes = require('./presentation/routes/orderRoutes')
+const productRoutes = require('./presentation/routes/productRoutes')
 
 // Middlewares personalizados
 const { errorHandler } = require('./infrastructure/middleware/errorHandler')
@@ -52,6 +54,8 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec))
 // Rutas de la API
 app.use('/api/auth', authRoutes)
 app.use('/api/users', userRoutes)
+app.use('/api/orders', orderRoutes)
+app.use('/api/products', productRoutes)
 
 // Health check
 app.get('/health', (req, res) => {
@@ -62,8 +66,13 @@ app.get('/health', (req, res) => {
   })
 })
 
+// Servir archivos estáticos
+app.use('/uploads', express.static('uploads'))
+
 // Middleware de manejo de errores
 app.use(notFound)
+const { handleMulterError } = require('./infrastructure/middleware/upload')
+app.use(handleMulterError)
 app.use(errorHandler)
 
 module.exports = app

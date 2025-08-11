@@ -21,13 +21,22 @@ const errorHandler = (err, req, res, next) => {
 
   // Mongoose validation error
   if (err.name === 'ValidationError') {
-    const message = Object.values(err.errors).map((val) => val.message)
-    error = new AppError(message, 400)
+    const errors = {}
+    Object.keys(err.errors).forEach((key) => {
+      errors[key] = {
+        message: err.errors[key].message,
+        value: err.errors[key].value,
+        type: err.errors[key].kind,
+      }
+    })
+    error = new AppError('Error de validación', 400)
+    error.validationErrors = errors
   }
 
   res.status(error.statusCode || 500).json({
     success: false,
     error: error.message || 'Error del servidor',
+    ...(error.validationErrors && { validationErrors: error.validationErrors }),
     ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
   })
 }

@@ -4,7 +4,7 @@ const {
   validateRegister,
   validateLogin,
 } = require('../validators/authValidators')
-const { auth } = require('../../infrastructure/middleware/auth')
+const { authenticate } = require('../../infrastructure/middleware/auth')
 const {
   rateLimitAuth,
 } = require('../../infrastructure/middleware/rateLimiting')
@@ -53,7 +53,7 @@ router.post(
   '/register',
   rateLimitAuth,
   validateRegister,
-  asyncHandler(authController.register),
+  asyncHandler(authController.register.bind(authController)),
 )
 
 /**
@@ -87,13 +87,24 @@ router.post(
   '/login',
   rateLimitAuth,
   validateLogin,
-  asyncHandler(authController.login),
+  asyncHandler(authController.login.bind(authController)),
 )
 
-router.post('/logout', auth, asyncHandler(authController.logout))
+router.post(
+  '/logout',
+  authenticate,
+  asyncHandler(authController.logout.bind(authController)),
+)
 
-router.post('/refresh-token', asyncHandler(authController.refreshToken))
+router.post(
+  '/refresh-token',
+  asyncHandler(authController.refreshToken.bind(authController)),
+)
 
-router.get('/profile', auth, asyncHandler(authController.getProfile))
+router.get(
+  '/profile',
+  authenticate,
+  asyncHandler(authController.getProfile.bind(authController)),
+)
 
 module.exports = router

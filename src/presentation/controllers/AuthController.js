@@ -2,9 +2,7 @@ const {
   RegisterUserUseCase,
   LoginUserUseCase,
 } = require('../../application/use-cases/auth')
-const {
-  UserRepository,
-} = require('../../infrastructure/database/repositories/UserRepository')
+const UserRepository = require('../../infrastructure/database/repositories/UserRepository')
 const {
   EmailService,
 } = require('../../infrastructure/external-services/EmailService')

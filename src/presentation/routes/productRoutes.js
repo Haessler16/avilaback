@@ -8,9 +8,7 @@ const {
   authenticate,
   authorize,
 } = require('../../infrastructure/middleware/auth')
-const {
-  uploadProductImages,
-} = require('../../infrastructure/middleware/upload')
+const { upload } = require('../../infrastructure/middleware/upload')
 
 const router = express.Router()
 const productController = new ProductController()
@@ -54,7 +52,7 @@ router.use(authenticate)
 router.post(
   '/',
   authorize(['admin', 'vendor']),
-  uploadProductImages,
+  upload.array('images', 5),
   validateProduct,
   productController.createProduct,
 )

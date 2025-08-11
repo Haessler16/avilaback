@@ -2,12 +2,10 @@ const {
   CreateOrderUseCase,
   GetUserOrdersUseCase,
 } = require('../../application/use-cases/orders')
-const {
-  OrderRepository,
-  ProductRepository,
-  UserRepository,
-} = require('../../infrastructure/database/repositories')
-const { StockService } = require('../../domain/services/StockService')
+const OrderRepository = require('../../infrastructure/database/repositories/OrderRepository')
+const ProductRepository = require('../../infrastructure/database/repositories/ProductRepository')
+const UserRepository = require('../../infrastructure/database/repositories/UserRepository')
+const StockService = require('../../domain/services/StockService')
 const { asyncHandler } = require('../../shared/utils/asyncHandler')
 const { AppError } = require('../../shared/errors/AppError')
 

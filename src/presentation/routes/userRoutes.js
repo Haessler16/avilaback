@@ -1,9 +1,7 @@
 const express = require('express')
 const router = express.Router()
-const { auth } = require('../../infrastructure/middleware/auth')
-const {
-  UserRepository,
-} = require('../../infrastructure/database/repositories/UserRepository')
+const { authenticate } = require('../../infrastructure/middleware/auth')
+const UserRepository = require('../../infrastructure/database/repositories/UserRepository')
 
 const userRepository = new UserRepository()
 
@@ -21,7 +19,7 @@ const userRepository = new UserRepository()
  *       401:
  *         description: No autorizado
  */
-router.get('/profile', auth, (req, res) => {
+router.get('/profile', authenticate, (req, res) => {
   res.status(200).json({
     success: true,
     data: {
@@ -60,7 +58,7 @@ router.get('/profile', auth, (req, res) => {
  *       401:
  *         description: No autorizado
  */
-router.put('/profile', auth, async (req, res) => {
+router.put('/profile', authenticate, async (req, res) => {
   const { name, email, phone } = req.body
   const userId = req.user.userId
 
@@ -116,7 +114,7 @@ router.put('/profile', auth, async (req, res) => {
  *       401:
  *         description: No autorizado
  */
-router.post('/addresses', auth, async (req, res) => {
+router.post('/addresses', authenticate, async (req, res) => {
   const userId = req.user.userId
   const addressData = req.body
 

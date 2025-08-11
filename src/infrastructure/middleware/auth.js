@@ -1,11 +1,11 @@
 const jwt = require('jsonwebtoken')
-const { UserRepository } = require('../database/repositories/UserRepository')
+const UserRepository = require('../database/repositories/UserRepository')
 const { AppError } = require('../../shared/errors/AppError')
 const { asyncHandler } = require('../../shared/utils/asyncHandler')
 
 const userRepository = new UserRepository()
 
-const auth = asyncHandler(async (req, res, next) => {
+const authenticate = asyncHandler(async (req, res, next) => {
   let token
 
   // Obtener token del header Authorization
@@ -48,4 +48,13 @@ const auth = asyncHandler(async (req, res, next) => {
   }
 })
 
-module.exports = { auth }
+const authorize = (roles = []) => {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      throw new AppError('No tienes permisos para realizar esta acción', 403)
+    }
+    next()
+  }
+}
+
+module.exports = { authenticate, authorize }

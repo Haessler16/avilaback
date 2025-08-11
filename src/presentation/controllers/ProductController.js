@@ -3,10 +3,8 @@ const {
   GetProductsUseCase,
   UpdateProductStockUseCase,
 } = require('../../application/use-cases/products')
-const {
-  ProductRepository,
-  UserRepository,
-} = require('../../infrastructure/database/repositories')
+const ProductRepository = require('../../infrastructure/database/repositories/ProductRepository')
+const UserRepository = require('../../infrastructure/database/repositories/UserRepository')
 const { asyncHandler } = require('../../shared/utils/asyncHandler')
 const { AppError } = require('../../shared/errors/AppError')
 
