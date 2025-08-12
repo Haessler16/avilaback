@@ -89,7 +89,7 @@ class ProductController {
       throw new AppError('Producto no encontrado', 404)
     }
 
-    // Verificar permisos (solo el vendor o admin puede actualizar)
+    // Verificar permisos (solo el customer o admin puede actualizar)
     const user = await this.userRepository.findById(userId)
     if (user.role !== 'admin' && product.vendorId.toString() !== userId) {
       throw new AppError(

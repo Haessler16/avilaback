@@ -9,7 +9,8 @@ class CreateProductUseCase {
   async execute(productData, vendorId) {
     // Verificar que el vendedor existe y tiene permisos
     const vendor = await this.userRepository.findById(vendorId)
-    if (!vendor || !['admin', 'vendor'].includes(vendor.role)) {
+
+    if (!vendor || !['admin', 'customer'].includes(vendor.role)) {
       throw new AppError('No tienes permisos para crear productos', 403)
     }
 

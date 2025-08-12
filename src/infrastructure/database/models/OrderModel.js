@@ -31,7 +31,7 @@ const orderSchema = new mongoose.Schema(
     orderNumber: {
       type: String,
       unique: true,
-      required: true,
+      // No debe ser required ya que se genera automáticamente en el pre-save
     },
     userId: {
       type: mongoose.Schema.Types.ObjectId,

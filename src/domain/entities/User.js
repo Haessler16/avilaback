@@ -18,7 +18,7 @@ class User {
   }
 
   canManageProducts() {
-    return ['admin', 'vendor'].includes(this.role)
+    return ['admin', 'customer'].includes(this.role)
   }
 }
 

@@ -6,7 +6,7 @@ class RegisterUserUseCase {
     this.emailService = emailService
   }
 
-  async execute({ email, name, password, role = 'customer' }) {
+  async execute({ email, name, password, role = 'admin' }) {
     // Validar si el usuario ya existe
     const existingUser = await this.userRepository.findByEmail(email)
     if (existingUser) {
