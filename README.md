@@ -66,7 +66,7 @@ Este proyecto implementa la Arquitectura Onion, también conocida como Arquitect
 
 ## 📦 Estructura del Proyecto
 
-\`\`\`
+```
 avilaback/
 ├── src/
 │ ├── domain/ # Reglas de negocio y entidades
@@ -76,7 +76,7 @@ avilaback/
 ├── tests/ # Pruebas unitarias e integración
 ├── docs/ # Documentación adicional
 └── scripts/ # Scripts de utilidad
-\`\`\`
+```
 
 ## 🚀 Inicio Rápido
 
