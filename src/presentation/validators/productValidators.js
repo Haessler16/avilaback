@@ -55,6 +55,12 @@ const validateProductUpdate = [
     .isLength({ min: 3, max: 200 })
     .withMessage('El nombre debe tener entre 3 y 200 caracteres'),
 
+  body('description')
+    .optional()
+    .trim()
+    .isLength({ min: 10, max: 2000 })
+    .withMessage('La descripción debe tener entre 10 y 2000 caracteres'),
+
   body('price')
     .optional()
     .isFloat({ min: 0.01 })

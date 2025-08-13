@@ -50,7 +50,6 @@ const authenticate = asyncHandler(async (req, res, next) => {
 
 const authorize = (roles = []) => {
   return (req, res, next) => {
-    console.log({ roles, userRole: req.user.role })
     if (!roles.includes(req.user.role)) {
       throw new AppError('No tienes permisos para realizar esta acción', 403)
     }
